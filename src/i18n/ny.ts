@@ -86,8 +86,10 @@ export const ny: Partial<Record<TranslationKey, string>> = {
   'time.justNow': 'pompano',
   'time.minutesAgo': 'mphindi {n} zapitazo',
   'time.hoursAgo': 'maola {n} apitawo',
+  'time.dayAgo': 'tsiku limodzi lapitalo',
   'time.daysAgo': 'masiku {n} apitawo',
   'time.inMinutes': 'mu mphindi {n}',
   'time.inHours': 'mu maola {n}',
+  'time.inDay': 'mu tsiku limodzi',
   'time.inDays': 'mu masiku {n}',
 };

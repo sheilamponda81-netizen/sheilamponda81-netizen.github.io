@@ -23,6 +23,7 @@ export function relativeTime(iso: string, t: TFunction, now = Date.now()): strin
     return t(future ? 'time.inHours' : 'time.hoursAgo', { n });
   }
   const n = Math.round(abs / DAY);
+  if (n === 1) return t(future ? 'time.inDay' : 'time.dayAgo');
   return t(future ? 'time.inDays' : 'time.daysAgo', { n });
 }
 

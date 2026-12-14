@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { ConfirmButton } from '../components/ConfirmButton';
 import { FuelBadgeList } from '../components/FuelBadgeList';
 import { StationForm } from '../components/StationForm';
 import { ErrorState, Loading } from '../components/Status';
@@ -97,17 +98,11 @@ function StationsTab() {
             </div>
             <div className="admin-row__actions">
               <button type="button" className="btn btn--secondary btn--sm" onClick={() => setEditing(s)}>{t('admin.edit')}</button>
-              <button
-                type="button"
-                className="btn btn--danger btn--sm"
-                onClick={() => {
-                  if (window.confirm(t('admin.confirmDeleteStation', { name: s.name }))) {
-                    void repository.deleteStation(s.id);
-                  }
-                }}
-              >
-                {t('admin.delete')}
-              </button>
+              <ConfirmButton
+                label={t('admin.delete')}
+                question={t('admin.confirmDeleteStation', { name: s.name })}
+                onConfirm={() => repository.deleteStation(s.id)}
+              />
             </div>
           </li>
         ))}
@@ -192,15 +187,11 @@ function StaffTab() {
               </div>
               {u.id !== me?.id && (
                 <div className="admin-row__actions">
-                  <button
-                    type="button"
-                    className="btn btn--danger btn--sm"
-                    onClick={() => {
-                      if (window.confirm(t('admin.confirmDeleteUser', { name: u.name }))) void repository.deleteUser(u.id);
-                    }}
-                  >
-                    {t('admin.delete')}
-                  </button>
+                  <ConfirmButton
+                    label={t('admin.delete')}
+                    question={t('admin.confirmDeleteUser', { name: u.name })}
+                    onConfirm={() => repository.deleteUser(u.id)}
+                  />
                 </div>
               )}
             </li>

@@ -11,6 +11,7 @@ describe('relativeTime', () => {
     expect(relativeTime(new Date(NOW - 5 * 60_000).toISOString(), t, NOW)).toBe('5 min ago');
     expect(relativeTime(new Date(NOW - 3 * 3_600_000).toISOString(), t, NOW)).toBe('3 h ago');
     expect(relativeTime(new Date(NOW + 2 * 86_400_000).toISOString(), t, NOW)).toBe('in 2 days');
+    expect(relativeTime(new Date(NOW + 30 * 3_600_000).toISOString(), t, NOW)).toBe('in 1 day');
   });
 
   it('localises to Chichewa', () => {

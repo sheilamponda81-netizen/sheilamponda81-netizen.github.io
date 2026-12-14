@@ -314,3 +314,5 @@ img, svg { display: block; flex-shrink: 0; }
   .brand__name span { display: none; }
   .brand__logo { width: 32px; height: 32px; }
 }
+.confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: flex-end; }
+.confirm__q { font-size: 0.85rem; color: var(--c-no-ink); font-weight: 600; max-width: 32ch; }

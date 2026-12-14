@@ -123,9 +123,11 @@ export const en = {
   'time.justNow': 'just now',
   'time.minutesAgo': '{n} min ago',
   'time.hoursAgo': '{n} h ago',
+  'time.dayAgo': '1 day ago',
   'time.daysAgo': '{n} days ago',
   'time.inMinutes': 'in {n} min',
   'time.inHours': 'in {n} h',
+  'time.inDay': 'in 1 day',
   'time.inDays': 'in {n} days',
 } as const;
 
