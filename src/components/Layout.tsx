@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/auth';
 import { useI18n } from '../i18n/context';
 import { resetDemoData } from '../services';
+import { Footer } from './Footer';
 import { PumpIcon } from './Icons';
 import { LanguageToggle } from './LanguageToggle';
 
@@ -50,11 +51,7 @@ export function Layout() {
       <main id="main" className="container main">
         <Outlet />
       </main>
-      <footer className="footer">
-        <div className="container">
-          <p>{t('appName')} · {t('tagline')}</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

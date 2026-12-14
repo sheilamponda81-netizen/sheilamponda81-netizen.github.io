@@ -10,7 +10,11 @@ Station staff log in and mark each fuel 🟢 available or 🔴 none. The public 
 ## Features
 
 **Public (no login)**
-- All 28 districts grouped by region, each showing how many stations have fuel.
+- A plain-language "How it works" guide and a colour key (green, red, yellow).
+- Districts shown one region at a time (Northern, Central, Southern tabs), each showing how many
+  stations have fuel, with an "only districts with fuel" switch. Links like `#/?region=northern` open a region directly.
+- "Fuel available now": the most recently updated stations that have fuel.
+- A footer with quick links, regions, the language switch and a disclaimer.
 - Search stations by name, area or district.
 - A district page lists its stations, with a green or red badge for each fuel. You can filter by fuel type.
 - A station profile shows:
@@ -70,7 +74,8 @@ src/
   hooks/                    Data hooks with live updates (useStations, useStation…)
   i18n/                     en.ts (source of truth), ny.ts (Chichewa), translate()
   lib/                      Pure helpers (time formatting, staleness, filters)
-  components/               Reusable UI (FuelBadge, StationCard, FuelEditor…)
+  components/               Reusable UI (FuelBadge, StationCard, FuelEditor, Footer…)
+  components/home/          Home page sections (HowItWorks, DistrictBrowser, RecentStations, StaffCallout)
   pages/                    Route screens (code-split)
 supabase/schema.sql         Planned database schema and security policies (not yet applied)
 ```

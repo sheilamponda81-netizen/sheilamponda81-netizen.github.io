@@ -42,3 +42,7 @@ const byId = new Map(DISTRICTS.map((d) => [d.id, d]));
 export function getDistrict(id: string): District | undefined {
   return byId.get(id);
 }
+
+export function isRegion(value: unknown): value is RegionId {
+  return typeof value === 'string' && (REGIONS as readonly string[]).includes(value);
+}
